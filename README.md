@@ -31,5 +31,24 @@ Chats genéricos costumam entregar comandos ou respostas prontas sem entender o 
 
 1. Clone o repositório e abra o terminal **dentro da pasta do projeto** (para que o harness leia automaticamente o `AGENTS.md` e a skill):
    ```bash
-   git clone [https://github.com/soultechh/DIO-LAB-SANTANDER-003.git](https://github.com/soultechh/DIO-LAB-SANTANDER-003.git)
+   git clone https://github.com/soultechh/DIO-LAB-SANTANDER-003.git (https://github.com/soultechh/DIO-LAB-SANTANDER-003.git)
    cd DIO-LAB-SANTANDER-003
+
+---
+
+## 4. Evidências dos Testes em Laboratório
+
+### 4.1. Carregamento da Skill e Coleta de Contexto
+O agente leu automaticamente `persona.md`, `security-basics.md`, `SKILL.md` e `app.py`, e perguntou o contexto de exposição antes de sugerir qualquer alteração:
+
+<img src="docs/images/01-guardai-contexto.png" alt="GuardAI lendo arquivos e perguntando contexto" />
+
+### 4.2. Análise AppSec e Correção de SQL Injection
+O GuardAI identificou **SQL Injection** (`OWASP A03:2021` / `MITRE ATT&CK T1190`), avaliou a Tríade CID, apontou a senha em texto puro como risco adicional e reescreveu a função `login_vulneravel` para `login_seguro` com consulta parametrizada (`?`):
+
+<img src="docs/images/02-guardai-analise-app.png" alt="Análise e correção do código pelo GuardAI" />
+
+### 4.3. Melhoria Aplicada — Cenário de Infraestrutura (Ubuntu)
+Ao receber um cenário de servidor Ubuntu de laboratório exposto na internet, o agente aplicou o protocolo defensivo e perguntou primeiro se o caso era prevenção ou resposta a incidente antes de sugerir comandos:
+
+<img src="docs/images/03-guardai-ubuntu.png" alt="GuardAI avaliando contexto em servidor Ubuntu" />
